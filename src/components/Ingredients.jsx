@@ -2,6 +2,6 @@ import React from 'react'
 
 export const Ingredients = () => {
   return (
-    <div className='h-screen'>Ingredients</div>
+    <div className='w-screen h-screen flex-shrink-0'>Ingredients</div>
   )
 }

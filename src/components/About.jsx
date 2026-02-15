@@ -12,60 +12,42 @@ const About = () => {
   
 
 useGSAP(() => {
+  // try to get the horizontal animation created in App
+  const containerAnimation = typeof window !== "undefined" ? window.__horizontalTween : null;
 
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: sectionRef.current,
-      start: "top top",
-      end: "+=700",
-      pin: true,
-      scrub: 1.2,
-    }
-  });
+  const st = containerAnimation
+    ? {
+        trigger: sectionRef.current,
+        start: "left center",            // horizontal container coords
+        end: () => "+=900",              // consume the first 800px of horizontal scroll
+        scrub: 1.2,
+        containerAnimation: containerAnimation
+      }
+    : {
+        // fallback: work as a vertical scroll trigger if horizontal not present
+        trigger: sectionRef.current,
+        start: "top center",
+        end: "+=400",
+        scrub: 1.2
+      };
 
-  // 1️⃣ Start inverted & hidden above
-  tl.fromTo(productRef.current,
-    {
-      y: -800,
-      rotate: 180,
-    
-    },
-    {
-      y: -350,        // comes into view
-      opacity: 1,
-      duration: 1,
-      ease: "none"
-    }
+  const tl = gsap.timeline({ scrollTrigger: st });
+
+  tl.fromTo(
+    productRef.current,
+    { y: -800, rotate: 180 },
+    { y: -350, duration: 1, ease: "none" }
   )
+  .to(productRef.current, { y: 80, duration: 1, ease: "none" })
+  .to(productRef.current, { rotate: 0, y: 20, duration: 1, ease: "none" })
+  .to(productRef.current, { y: 0, duration: 0.5, ease: "none" });
 
-  // 2️⃣ Drops down (still inverted)
-  .to(productRef.current, {
-    y: 80,
-    duration: 1,
-    ease: "none"
-  })
-
-  // 3️⃣ Starts rotating while settling
-  .to(productRef.current, {
-    rotate: 0,
-    y: 20,
-    duration: 1,
-    ease: "none"
-  })
-
-  // 4️⃣ Final position
-  .to(productRef.current, {
-    y: 0,
-    duration: 0.5,
-    ease: "none"
-  });
 }, []);
-
 
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen w-full flex items-center justify-center px-10 py-20 -z-20 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center px-10 py-20 -z-20 overflow-hidden w-screen h-screen flex-shrink-0"
       style={{
         background:
           "linear-gradient(to bottom, #f3e9df, #e8d8c7, #d9c2a9)",
