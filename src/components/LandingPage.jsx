@@ -55,7 +55,6 @@ useEffect(() => {
         ref={villageRef}
         src="/village.png"
         alt="village"
-        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover md:scale-110 -z-20 will-change-transform"
       />
 
@@ -68,7 +67,6 @@ useEffect(() => {
         ref={statueRef}
         src="/statue.png"
         alt="statue"
-        loading="lazy"
         className="absolute -bottom-3 -left-3 h-[60vh] sm:h-[90vh] object-cover md:object-contain z-50 will-change-transform"
       />
 
