@@ -57,7 +57,20 @@ export function Perfume(props) {
       <mesh ref={bottleRef} geometry={nodes.BOTTLE.geometry} material={materials['PERFUME BOTTLE MATERIAL.002']} />
       <mesh ref={labelRef} geometry={nodes.PERFUME_LABLE.geometry} material={materials['PERFUME LABLE.003']} />
       <mesh ref={sprayRef} geometry={nodes.SPRAY.geometry} material={materials['METAL MATERIAL']} />
-      <mesh ref={tubeRef} geometry={nodes.TUBE.geometry} material={materials['TRANSPARENT PLASTIC']} />
+      <mesh
+        ref={tubeRef}
+        geometry={nodes.TUBE.geometry}
+      >
+        <meshPhysicalMaterial
+          color="#ffffff"
+          transparent
+          opacity={0.25}
+          roughness={0}
+          metalness={0}
+          transmission={0}   // IMPORTANT
+          depthWrite={false}
+        />
+      </mesh>
       <mesh ref={capRef} onPointerEnter={handleHover} geometry={nodes.CAP.geometry} material={materials['PERFUME CAP MATERIAL']} />
     </group>
   )

@@ -53,7 +53,7 @@ useEffect(() => {
       {/* Background Village */}
       <img
         ref={villageRef}
-        src="/village.png"
+        src="/village.webp"
         alt="village"
         className="absolute inset-0 w-full h-full object-cover md:scale-110 -z-20 will-change-transform"
       />
@@ -65,7 +65,7 @@ useEffect(() => {
       {/* Statue Foreground */}
       <img
         ref={statueRef}
-        src="/statue.png"
+        src="/statue.webp"
         alt="statue"
         className="absolute -bottom-3 -left-3 h-[60vh] sm:h-[90vh] object-cover md:object-contain z-50 will-change-transform"
       />

@@ -35,7 +35,7 @@ useGSAP(() => {
       
       {/* Logo */}
       <div className="flex flex-row gap-2 items-center">
-        <img ref={logoRef} src="./logo.png" alt="logo" loading="lazy" className="w-8"/>
+        <img ref={logoRef} src="./logo.webp" alt="logo" loading="lazy" className="w-8"/>
         <h1 className="text-lg tracking-widest font-light">
           SYLORA
         </h1>
